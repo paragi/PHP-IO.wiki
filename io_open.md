@@ -1,4 +1,4 @@
-## Number = io_open(String $path, String $flags [,Number $mode])
+#### Number = io_open(String $path, String $flags [,Number $mode])
 
 io_open opens the device at $path and returns an operating system file descriptor, which is a low integer, referring to a file descriptor structure in the OS. 
 
