@@ -10,10 +10,10 @@ PHP is fast becoming an important language in unexpected areas, primary do to th
 
 [Install]
 
-#Functions:
+# Functions:
 
-##Basics:
-- [io_open]: Open device or file with file descriptor
+## Basics:
+- [io_open](https://github.com/paragi/PHP-IO/wiki/io_open): Open device or file with file descriptor
 - [io_close]: Close file descriptor
 - [io_read]: Read fromk device
 - [io_write]: Write to device
