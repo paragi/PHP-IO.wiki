@@ -5,28 +5,20 @@ io_set_serial setup the configuration of a serial device, according to settings 
 ## Parameters
 - $file_descriptor: an OS global file descriptor returned by the io_open function.
 - $configuration: a string of setting parameters, separated by ',','-' or ' '.
-{|1-2 
+{|
+|1-2 
 |Stop bits 
 |-
 |5-8
 |Databits
 |-
-| 50 - 4000000
-|Bitrate 
-|| Standard bitrates are:
-    ,50, 75, 110, 134, 150, 200, 300, 600, 1200, 1800, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800,
-    , 500000 
-    , 576000
-    , 921600
-    , 1000000
-    , 1152000
-    , 1500000
-    , 2000000
-    , 2500000
-    , 3000000
-    , 3500000
-    , 4000000
-|-
+|50 - 4000000
+|Bitrate || Standard bitrates are:
+50, 75, 110, 134, 150, 200, 300, 600
+1200, 1800, 2400, 4800, 9600, 19200, 38400, 57600, 115200
+230400, 460800, 500000 , 576000
+921600, 1000000, 1152000, 1500000, 2000000, 2500000, 3000000, 3500000, 4000000
+|}
 
 
 ## Return value
