@@ -1,10 +1,35 @@
-#### Number = io_open(String $path, String $flags [,Number $mode])
+#### Number = io_set_serial(Number $file_descriptor, String $configuration [,Number $timeout])
 
-io_open opens the device at $path and returns an operating system file descriptor, which is a low integer, referring to a file descriptor structure in the OS. 
+io_set_serial setup the configuration of a serial device, according to settings specified in the £configuration string.
 
 ## Parameters
-- $path:  A valid path to a device pseudo file (or a real file) like /dev/tty2 in Unix and com2: in windows.
-- $flags: a string of flags specifying the the conditions for the open request. First letter must be one of the following:
+- $file_descriptor: an OS global file descriptor returned by the io_open function.
+- $configuration: a string of setting parameters, separated by ',','-' or ' '.
+{|1-2 
+|Stop bits 
+|-
+|5-8
+|Databits
+|-
+| 50 - 4000000
+|Bitrate 
+|| Standard bitrates are:
+    ,50, 75, 110, 134, 150, 200, 300, 600, 1200, 1800, 2400, 4800, 9600, 19200, 38400, 57600, 115200, 230400, 460800,
+    , 500000 
+    , 576000
+    , 921600
+    , 1000000
+    , 1152000
+    , 1500000
+    , 2000000
+    , 2500000
+    , 3000000
+    , 3500000
+    , 4000000
+
+
+
+flags specifying the the conditions for the open request. First letter must be one of the following:
   * 'd' = device. Read and Write immediately. suitable for duplex communication with a serial device. Equal to the c flags O_RDWR | O_DSYNC
   * 'r' = read only. Equal to the c flag O_RDONLY
   * 'w' = write only. The file will be truncated to 0 length. Equal to the c flags O_WRONLY | O_CREAT | O_TRUNC  
@@ -20,7 +45,7 @@ io_open opens the device at $path and returns an operating system file descripto
 - $mode: binary access rights flags, used for file creation. Usually represented in octal notation where each digit represents user, group, anybody. the values are 1 = execute, 2 = write, 4 = read.
 
 ## Return value
-Returns a OS global file descriptor positive integer of a low value, or -1 on failure. (An exception is thrown)
+Returns an OS global file descriptor positive integer of a low value, or -1 on failure. (An exception is thrown)
 
 ## Example:
 
