@@ -1,6 +1,6 @@
 '''Number = io_set_serial(Number $file_descriptor, String $configuration <nowiki>[,Number $read_timeout]</nowiki>)'''
 
-io_set_serial configures the serial device, according to settings specified in the $configuration string.
+Set serial port configuration of a serial device, according to settings specified in the $configuration string.
 
 == Parameters ==
 * $file_descriptor: an OS global file descriptor returned by the io_open function.
@@ -46,10 +46,13 @@ io_set_serial configures the serial device, according to settings specified in t
 |Loop back mode. (Might not be supported by all hardware or serial drivers)
 |-
 |}
-* $read_timeout: Instead of blocking (waiting for input) The io_read will wait for the specified time and then return with the characters read. values are 0 to 25,5 seconds, in intervals of 1/10th of a second. 
+* $read_timeout: Instead of blocking (waiting for input) The io_read will wait for the specified time and then return with the characters read. values are 0 to 25,5 seconds, in intervals of 1/10th of a second. (Other values are masked to fit the above)
 
 == Return value ==
 Returns an array containing the serial settings, or false on failure. (An exception is thrown)
+
+== Note ==
+Calling this function on open devices that are not serial devices will either fail, have little or unknown effect.
 
 
 == Example: ==
