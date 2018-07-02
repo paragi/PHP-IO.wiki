@@ -19,7 +19,7 @@ PHP is fast becoming an important language in unexpected areas, primary do to th
 - [io_write]: Write to device
 
 ## Serial:
-- [io_set_serial]: get/set subset of serial port settings: speed bit format, hard and soft flow control.
+- [io_set_serial](https://github.com/paragi/PHP-IO/wiki/io_set_serial): get/set subset of serial port settings: speed bit format, hard and soft flow control.
 
 ## Generel:
 - [io_ioctl]: Driver specific control function for common interfaces.
