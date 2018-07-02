@@ -1,11 +1,11 @@
-==== Number = io_set_serial(Number $file_descriptor, String $configuration [,Number $timeout]) ====
+'''Number = io_set_serial(Number $file_descriptor, String $configuration <nowiki>[,Number $read_timeout]</nowiki>)'''
 
-io_set_serial setup the configuration of a serial device, according to settings specified in the £configuration string.
+io_set_serial configures the serial device, according to settings specified in the $configuration string.
 
 == Parameters ==
-- $file_descriptor: an OS global file descriptor returned by the io_open function.
-- $configuration: a string of setting parameters, separated by , - or ' '.
-{|
+* $file_descriptor: an OS global file descriptor returned by the io_open function.
+* $configuration: a string of setting parameters, separated by , - + / ; : or space.
+::{|
 |Numbers
 |-
 |1-2 
@@ -15,14 +15,14 @@ io_set_serial setup the configuration of a serial device, according to settings 
 |Data-bits
 |-
 |50 - 4000000
-|Bit-rate || Standard bit-rates are:
+|Bit-rate: Standard bit-rates are:
 50, 75, 110, 134, 150, 200, 300, 600
 1200, 1800, 2400, 4800, 9600, 19200, 38400, 57600, 115200
 230400, 460800, 500000 , 576000
-921600, 1000000, 1152000, 1500000, 2000000, 2500000, 3000000, 3500000, 4000000
+921600, 1000000, 1152000, 1500000, 2000000, 2500000, 3000000, 3500000 and 4000000
 |-
-|Words
-|Only first character is recognised. Case insensitive.
+| ---- Words
+| ---- Only first character is recognised. Case insensitive.
 |-
 |E
 |Even parity: Number of ones in a byte is always an even number.
@@ -46,9 +46,11 @@ io_set_serial setup the configuration of a serial device, according to settings 
 |Loop back mode. (Might not be supported by all hardware or serial drivers)
 |-
 |}
+* $read_timeout: Instead of blocking (waiting for input) The io_read will wait for the specified time and then return with the characters read. values are 0 to 25,5 seconds, in intervals of 1/10th of a second. 
 
 == Return value ==
 Returns an array containing the serial settings, or false on failure. (An exception is thrown)
+
 
 == Example: ==
 
