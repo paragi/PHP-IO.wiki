@@ -51,9 +51,9 @@ Set serial port configuration of a serial device, according to settings specifie
 == Return value ==
 Returns an array containing the serial settings, or false on failure. (An exception is thrown)
 
-== Note ==
-Calling this function on open devices that are not serial devices will either fail, have little or unknown effect.
+'''Note'''
 
+Calling this function on open devices that are not serial devices will either fail, have little or unknown effect.
 
 == Example: ==
 
@@ -67,6 +67,3 @@ Calling this function on open devices that are not serial devices will either fa
         }
         io_close($file_descriptor);
     }
-
-
-
