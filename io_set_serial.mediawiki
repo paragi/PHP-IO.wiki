@@ -60,7 +60,7 @@ Calling this function on open devices that are not serial devices will either fa
     $file_descriptor = io_open("/dev/ttyUSB0","d");
     if($file_descriptor >= 0){
         $serial_settings = io_set_serial($file_descriptor,"9600,n,8,1");
-        $bytes_written = io_write($file_descriptor,"some data to transmit\n");
+        $bytes_written = io_write($file_descriptor,"some data\n");
         if($bytes_written == 22){
             $data_received = io_read($file_descriptor,27,"\n");
             echo "Data received: $data_received";
