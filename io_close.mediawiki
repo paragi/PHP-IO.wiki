@@ -1,0 +1,18 @@
+'''Bolean = io_close(Number $file_descriptor)'''
+
+Close an open file descriptor and release the open file resources allocated by the operation system.
+
+== Parameters ==
+* $file_descriptor: an OS global file descriptor returned by the io_open function.
+
+== Return value ==
+Returns zero on success, -1 on error.
+
+== Example: ==
+
+    $file_descriptor = io_open("/dev/ttyUSB0","d");
+    if($file_descriptor >= 0){
+        $data_received = io_read($file_descriptor,27,"\n");
+        echo "Data received: $data_received";
+        io_close($file_descriptor);
+    }
