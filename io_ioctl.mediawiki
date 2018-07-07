@@ -24,7 +24,7 @@ This is a list of supported commands. The exact values an interpretations of par
 |Command
 |Return
 |-
-|0x00005401
+|0x00005415
 |TIOCMGET         
 |int *
 |-
