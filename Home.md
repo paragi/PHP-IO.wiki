@@ -21,9 +21,49 @@ PHP is fast becoming an important language in unexpected areas, primary do to th
 ## Serial:
 - [io_set_serial](https://github.com/paragi/PHP-IO/wiki/io_set_serial): get/set subset of serial port settings: speed bit format, hard and soft flow control.
 
-## Generel:
+## Direct driver controle:
 - [io_ioctl](https://github.com/paragi/PHP-IO/wiki/io_ioctl): Driver specific control function for common interfaces.
 - [io_ioctl_raw](https://github.com/paragi/PHP-IO/wiki/io_ioctl_raw): Driver specific binary control function access. (Not in Safe_mode)
+
+## Error handling
+All functions throws errors, when an abnormal situation occurs, that prevent the function to complete.
+The programmer is responsible for catching all error conditions.
+
+Example with try/catch:
+
+    try{
+        $fd = io_open("/dev/ttyUSB0","19200,N,8,1");
+        $written_bytes = io_write($fd,"Send status report");
+        if( $written_bytes != 18 ) 
+            throw( new ErrorException( "Failed to write message to device"));
+        $status = io_read($fd,1024,"\x01");
+    } catch (Exception $e){
+        echo "Failed to write to device: ", $e->getMessage() ,"\n";
+    }
+    io_close($fd);
+    echo "Device Status: $status\n";
+
+
+### Example with exception handler:
+
+    function exception_handler( $exception ){
+        print "<div style='color:red;'>";
+        print "Program failed with '" . get_class( $exception ) . "'</br>";
+        print "Message: {$exception->getMessage()}<br>";
+        print "File: {$exception->getFile()}<br>";
+        print "Line: {$exception->getLine()}<br>";
+        print "</div>";
+        exit();
+    }
+    set_exception_handler( "exception_handler" );
+    
+    $fd = io_open("/dev/ttyUSB0","19200,N,8,1");
+    $written_bytes = io_write($fd,"Send status report");
+    if( $written_bytes != 18 ) 
+        throw( new ErrorException( "Failed to write message to device"));
+    $status = io_read($fd,1024,"\x01");
+    io_close($fd);
+    echo "Device Status: $status\n";
 
 
 # Changes
