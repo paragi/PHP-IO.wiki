@@ -67,7 +67,7 @@ Example with try/catch:
 
 
 # Changes
-* 0.7.2		Published on GitHub
+* 0.6.1		Published on GitHub
 		Name and function prefix changed to the shorter “io”
 		Exceptions thrown on all failures
 		Parameter interpretation strategy loosed towards best guess and reasonable defaults, rather than failing.
