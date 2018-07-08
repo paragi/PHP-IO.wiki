@@ -14,16 +14,16 @@ PHP is fast becoming an important language in unexpected areas, primary do to th
 
 ## Basics:
 - [io_open](https://github.com/paragi/PHP-IO/wiki/io_open): Open device or file with file descriptor
-- [io_close]: Close file descriptor
-- [io_read]: Read fromk device
-- [io_write]: Write to device
+- [io_close](https://github.com/paragi/PHP-IO/wiki/io_close): Close file descriptor
+- [io_read](https://github.com/paragi/PHP-IO/wiki/io_read): Read fromk device
+- [io_write](https://github.com/paragi/PHP-IO/wiki/io_write): Write to device
 
 ## Serial:
 - [io_set_serial](https://github.com/paragi/PHP-IO/wiki/io_set_serial): get/set subset of serial port settings: speed bit format, hard and soft flow control.
 
 ## Generel:
-- [io_ioctl]: Driver specific control function for common interfaces.
-- [io_ioctl_raw]: Driver specific binary control function access. (Not in Safe_mode)
+- [io_ioctl](https://github.com/paragi/PHP-IO/wiki/io_ioctl): Driver specific control function for common interfaces.
+- [io_ioctl_raw](https://github.com/paragi/PHP-IO/wiki/io_ioctl_raw): Driver specific binary control function access. (Not in Safe_mode)
 
 
 # Changes
